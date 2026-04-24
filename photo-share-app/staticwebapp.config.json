@@ -1,0 +1,46 @@
+{
+  "routes": [
+    {
+      "route": "/creator.html",
+      "allowedRoles": ["creator"]
+    },
+    {
+      "route": "/api/getUploadUrl",
+      "allowedRoles": ["creator"]
+    },
+    {
+      "route": "/api/savePhoto",
+      "allowedRoles": ["creator"]
+    },
+    {
+      "route": "/api/addComment",
+      "allowedRoles": ["authenticated"]
+    },
+    {
+      "route": "/api/ratePhoto",
+      "allowedRoles": ["authenticated"]
+    }
+  ],
+  "responseOverrides": {
+    "401": {
+      "redirect": "/login.html",
+      "statusCode": 302
+    },
+    "403": {
+      "redirect": "/login.html",
+      "statusCode": 302
+    }
+  },
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/css/*", "/js/*", "/assets/*", "*.{png,jpg,gif,ico,svg}"]
+  },
+  "globalHeaders": {
+    "cache-control": "must-revalidate, max-age=60",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff"
+  },
+  "mimeTypes": {
+    ".json": "application/json"
+  }
+}

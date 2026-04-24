@@ -1,0 +1,11 @@
+node_modules/
+.env
+local.settings.json
+*.log
+.DS_Store
+.vscode/
+dist/
+build/
+.azure/
+bin/
+obj/

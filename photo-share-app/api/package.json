@@ -1,0 +1,16 @@
+{
+  "name": "lumen-api",
+  "version": "1.0.0",
+  "description": "Azure Functions backend for Lumen photo sharing app",
+  "main": "index.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.0.0",
+    "@azure/storage-blob": "^12.17.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

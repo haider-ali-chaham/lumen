@@ -1,0 +1,18 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "COSMOS_ENDPOINT": "https://YOUR-COSMOS.documents.azure.com:443/",
+    "COSMOS_KEY": "YOUR-COSMOS-PRIMARY-KEY",
+    "COSMOS_DATABASE": "lumen",
+    "COSMOS_CONTAINER": "photos",
+    "BLOB_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=YOURACCOUNT;AccountKey=YOURKEY;EndpointSuffix=core.windows.net",
+    "BLOB_ACCOUNT_NAME": "YOURACCOUNT",
+    "BLOB_ACCOUNT_KEY": "YOURKEY",
+    "BLOB_CONTAINER": "photos"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}
