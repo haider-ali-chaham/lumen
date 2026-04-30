@@ -1,62 +1,48 @@
 // ============================================
 // app.js — Shared utilities across all pages
 // ============================================
-
+const API_BASE = 'https://lumen-api-hac.azurewebsites.net/api';
 const API = {
-  async getUser() {
-    try {
-      const res = await fetch('/.auth/me');
-      const data = await res.json();
-      return data.clientPrincipal; // null if not signed in
-    } catch {
-      return null;
-    }
-  },
-
-  async getPhotos(query = '') {
-    const url = query ? `/api/getPhotos?q=${encodeURIComponent(query)}` : '/api/getPhotos';
+  async getPhotos(q = '') {
+    const url = q ? `${API_BASE}/getPhotos?q=${encodeURIComponent(q)}` : `${API_BASE}/getPhotos`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Failed to fetch photos');
     return res.json();
   },
-
   async getUploadUrl(fileName, contentType) {
-    const res = await fetch('/api/getUploadUrl', {
+    const res = await fetch(`${API_BASE}/getUploadUrl`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fileName, contentType })
     });
-    if (!res.ok) throw new Error('Not authorised to upload');
-    return res.json(); // { uploadUrl, blobUrl }
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Not authorised'); }
+    return res.json();
   },
-
   async savePhoto(photo) {
-    const res = await fetch('/api/savePhoto', {
+    const res = await fetch(`${API_BASE}/savePhoto`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(photo)
     });
-    if (!res.ok) throw new Error('Failed to save photo metadata');
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Failed to save'); }
     return res.json();
   },
-
   async addComment(photoId, text) {
-    const res = await fetch('/api/addComment', {
+    const res = await fetch(`${API_BASE}/addComment`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ photoId, text })
     });
-    if (!res.ok) throw new Error('Sign in to comment');
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Sign in to comment'); }
     return res.json();
   },
-
   async ratePhoto(photoId, rating) {
-    const res = await fetch('/api/ratePhoto', {
+    const res = await fetch(`${API_BASE}/ratePhoto`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ photoId, rating })
     });
-    if (!res.ok) throw new Error('Sign in to rate');
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Sign in to rate'); }
     return res.json();
   }
 };
